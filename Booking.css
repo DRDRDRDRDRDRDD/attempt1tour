@@ -1,0 +1,237 @@
+a {
+    text-decoration: none;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #E9EEF9;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Шапка */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-info img {
+    width: 25px;
+}
+
+.header-info h2 {
+    margin: 0;
+    color: #383746;
+    font-size: 18px;
+}
+
+/* Схема автобуса */
+.bus-layout {
+    background-color: #FDFEFF;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.bus-driver {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #e3f2fd;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.seats-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.seat {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.seat.available {
+    background-color: #f8f9fa;
+    border-color: #4B46B5;
+    color: #4B46B5;
+}
+
+.seat.selected {
+    background-color: #4B46B5;
+    border-color: #4B46B5;
+    color: white;
+}
+
+.seat.occupied {
+    background-color: #dee2e6;
+    border-color: #adb5bd;
+    color: #6c757d;
+    cursor: not-allowed;
+}
+
+.seat.aisle {
+    border: none;
+    background-color: transparent;
+    cursor: default;
+}
+
+/* Информация о туре */
+.tour-info {
+    background-color: #FDFEFF;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.tour-info h3 {
+    margin: 0 0 15px 0;
+    color: #383746;
+}
+
+.tour-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.detail-item span:first-child {
+    color: #777;
+}
+
+.detail-item span:last-child {
+    color: #383746;
+    font-weight: 500;
+}
+
+
+.time-options {
+    display: flex;
+    justify-content: end;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.time-option {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.time-option.selected {
+    background-color: #4B46B5;
+    color: white;
+    border-color: #4B46B5;
+}
+
+/* Легенда */
+.legend {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+}
+
+.legend-item .seat {
+    width: 20px;
+    height: 20px;
+    cursor: default;
+}
+
+/* Кнопка подтверждения */
+.confirm-button {
+    margin-top: auto;
+}
+
+.confirm-button button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #4B46B5, #6C63FF);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.confirm-button button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(75, 70, 181, 0.4);
+}
+
+.confirm-button button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Адаптив для планшетов */
+@media (min-width: 768px) {
+    .container {
+        max-width: 600px;
+    }
+}
+
+/* Адаптив для мобилы */
+@media (max-width: 767px) {
+    .seats-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 0px;
+    }
+}

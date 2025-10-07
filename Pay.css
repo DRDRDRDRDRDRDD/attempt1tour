@@ -1,0 +1,266 @@
+a {
+    text-decoration: none;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #E9EEF9;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Шапка */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-info img {
+    width: 25px;
+}
+
+.header-info h2 {
+    margin: 0;
+    color: #383746;
+    font-size: 18px;
+}
+
+/* Карты */
+.cards-grid {
+    display: grid;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: linear-gradient(135deg, #4B46B5, #6C63FF);
+    color: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(75, 70, 181, 0.4);
+}
+
+.card.visa {
+    background: linear-gradient(135deg, #4B46B5, #6C63FF);
+}
+
+.card.mastercard {
+    background: linear-gradient(135deg, #ff6b00, #cc5500);
+}
+
+.card.sber {
+    background: linear-gradient(135deg, #21a038, #17802c);
+}
+
+.card.alfa-bank {
+    background: linear-gradient(135deg, #d74444, #a02121);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-type {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.card-chip {
+    width: 40px;
+    height: 30px;
+    background-color: #ffcc00;
+    border-radius: 5px;
+    position: relative;
+}
+
+.card-chip:after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+    top: 5px;
+    left: 5px;
+}
+
+.card-number {
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.card-holder {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.card-expiry {
+    font-size: 14px;
+    text-align: right;
+}
+
+.selected-card-container {
+    background-color: #FDFEFF;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    display: none;
+}
+
+.selected-card {
+    background: linear-gradient(135deg, #4B46B5, #6C63FF);
+    color: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+}
+
+.selected-card-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.balance {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin: 20px 0;
+    color: #383746;
+}
+
+.payment-button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #4B46B5, #6C63FF);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.payment-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(75, 70, 181, 0.4);
+}
+
+.payment-button:disabled {
+    background: #ccc;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* Адаптив для планшетов */
+@media (min-width: 768px) {
+    .card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .container {
+        max-width: 600px;
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .selected-card-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .selected-card {
+        width: 80%;
+        max-width: 350px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .balance {
+        text-align: center;
+        width: 100%;
+    }
+
+    .payment-button {
+        width: 80%;
+        max-width: 350px;
+        margin: 20px auto;
+    }
+
+    .transactions {
+        width: 100%;
+    }
+}
+
+/* Адаптив для мобилы */
+@media (max-width: 767px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 1024px) {
+    .container {
+        max-width: 700px;
+    }
+
+    .selected-card {
+        width: 70%;
+        max-width: 400px;
+    }
+
+    .payment-button {
+        width: 70%;
+        max-width: 400px;
+    }
+}
+
+
+

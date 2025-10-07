@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Book.css">
+    <title>Transport App</title>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="user-info">
+                <div>
+                    <h1>Hello,</h1>
+                    <h2>John Doe</h2>
+                </div>
+                <div>
+                    <h2>Where you will go</h2>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z"
+                        stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M21 21L16.65 16.65" stroke="white" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <input type="text" placeholder="Search">
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <h3>Balance</h3>
+                    <p>$ 18</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Rewards</h3>
+                    <p>$ 10.25</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Total Trips</h3>
+                    <p>189</p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section>
+                <h2>Choose your Transport</h2>
+                <div class="transport-options">
+                    <div class="transport-option">
+                        <h3>Bus</h3>
+                        <p>Select</p>
+                    </div>
+                    <div class="transport-option active">
+                        <h3>MRT</h3>
+                        <p>Select</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Choose Schedule</h2>
+                <div class="schedule-options">
+                    <div class="schedule-item">
+                        <div>
+                            <div class="time-info">
+                                <span class="time">10:00 - 10:30</span>
+                                <span class="duration">5.50</span>
+                            </div>
+                            <div class="station">Lorem MRT Station</div>
+                        </div>
+                        <div class="price">$5.50</div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div>
+                            <div class="time-info">
+                                <span class="time">11:05 - 11:45</span>
+                                <span class="duration">5.50</span>
+                            </div>
+                            <div class="station">Lorem MRT Station</div>
+                        </div>
+                        <div class="price">$5.50</div>
+                    </div>
+
+                    <div class="schedule-item">
+                        <div>
+                            <div class="time-info">
+                                <span class="time">11:25 - 12:30</span>
+                                <span class="duration">5.30</span>
+                            </div>
+                            <div class="station">Lorem MRT Station</div>
+                        </div>
+                        <div class="price">$5.30</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Ticket</h2>
+                <div class="ticket-info">
+                    <div class="route">
+                        <div class="route-item">
+                            <h3>From</h3>
+                            <p>Lorem MRT Station</p>
+                        </div>
+                        <div class="route-item">
+                            <h3>To</h3>
+                            <p>Dolor MRT Station</p>
+                        </div>
+                    </div>
+
+                    <div class="selected-schedule">
+                        <div>
+                            <div class="time-info">
+                                <span class="time">10:00 - 10:30</span>
+                                <span class="duration">Lorem MRT Station</span>
+                            </div>
+                        </div>
+                        <div class="price">$5.50</div>
+                    </div>
+
+                    <div class="payment-section">
+                        <h3>Payment</h3>
+                        <div class="payment-input">
+                            <span>$</span>
+                            <input type="text" placeholder="Enter Amount" value="5.0">
+                        </div>
+
+                        <div class="payment-methods">
+                            <div class="payment-method">
+                                <h3>Credit Card</h3>
+                                <p>Balance: $ 84</p>
+                            </div>
+                            <div class="payment-method active">
+                                <h3>E-Wallet</h3>
+                                <p>Balance: $ 18</p>
+                            </div>
+                        </div>
+
+                        <button class="buy-ticket-btn">Buy Ticket</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Add interactivity to transport options
+        document.querySelectorAll('.transport-option').forEach(option => {
+            option.addEventListener('click', function () {
+                document.querySelectorAll('.transport-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Add interactivity to schedule options
+        document.querySelectorAll('.schedule-item').forEach(item => {
+            item.addEventListener('click', function () {
+                const time = this.querySelector('.time').textContent;
+                const price = this.querySelector('.price').textContent;
+                const station = this.querySelector('.station').textContent;
+
+                document.querySelector('.selected-schedule .time').textContent = time;
+                document.querySelector('.selected-schedule .duration').textContent = station;
+                document.querySelector('.selected-schedule .price').textContent = price;
+                document.querySelector('.payment-input input').value = price.substring(1);
+            });
+        });
+
+        // Add interactivity to payment methods
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function () {
+                document.querySelectorAll('.payment-method').forEach(m => {
+                    m.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Buy ticket button functionality
+        document.querySelector('.buy-ticket-btn').addEventListener('click', function () {
+            alert('Ticket purchased successfully!');
+        });
+    </script>
+</body>
+
+</html>

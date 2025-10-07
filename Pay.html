@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/airplane.png" type="image/x-icon">
+    <link rel="stylesheet" href="Pay.css">
+    <title>На 4 стороны - Оплата</title>
+
+    <script>
+        function selectCard(cardType) {
+            const selectedCardContainer = document.getElementById('selectedCardContainer');
+            const selectedCard = document.getElementById('selectedCard');
+            const balance = document.getElementById('balance');
+
+            // Очищаем содержимое выбранной карты
+            selectedCard.innerHTML = '';
+
+            // Создаем содержимое для выбранной карты
+            let cardContent = '';
+
+            if (cardType === 'visa') {
+                cardContent = `
+                    <div class="card-header">
+                        <div class="card-type">VISA</div>
+                        <div class="card-chip"></div>
+                    </div>
+                    <div class="card-number">**** **** **** 1234</div>
+                    <div class="card-holder">Айнеуллова Д Р</div>
+                    <div class="card-expiry">12/25</div>
+                `;
+                selectedCard.className = 'selected-card visa';
+                balance.textContent = 'Баланс: 24 560 ₽';
+            } else if (cardType === 'mastercard') {
+                cardContent = `
+                    <div class="card-header">
+                        <div class="card-type">Mastercard</div>
+                        <div class="card-chip"></div>
+                    </div>
+                    <div class="card-number">**** **** **** 5678</div>
+                    <div class="card-holder">Айнеуллова Д Р</div>
+                    <div class="card-expiry">10/26</div>
+                `;
+                selectedCard.className = 'selected-card mastercard';
+                balance.textContent = 'Баланс: 18 750 ₽';
+            } else if (cardType === 'sber') {
+                cardContent = `
+                    <div class="card-header">
+                        <div class="card-type">МИР</div>
+                        <div class="card-chip"></div>
+                    </div>
+                    <div class="card-number">**** **** **** 9012</div>
+                    <div class="card-holder">Айнеуллова Д Р</div>
+                    <div class="card-expiry">05/27</div>
+                `;
+                selectedCard.className = 'selected-card sber';
+                balance.textContent = 'Баланс: 32 120 ₽';
+            } else if (cardType === 'alfa-bank') {
+                cardContent = `
+                    <div class="card-header">
+                        <div class="card-type">А</div>
+                        <div class="card-chip"></div>
+                </div>
+                <div class="card-number">**** **** **** 7531</div>
+                <div class="card-holder">Айнеуллова Д Р</div>
+                <div class="card-expiry">12/25</div>
+                `;
+                selectedCard.className = 'selected-card alfa-bank';
+                balance.textContent = 'Баланс: 250 220 ₽';
+            }
+
+            // Вставляем содержимое карты
+            selectedCard.innerHTML = cardContent;
+
+            // Показываем контейнер с выбранной картой
+            selectedCardContainer.style.display = 'block';
+
+            // Прокручиваем к выбранной карте
+            selectedCardContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function processPayment() {
+            alert('Оплата прошла успешно! Тур забронирован.');
+        }
+
+        // Изначально показываем первую карту как выбранную
+        window.onload = function () {
+            selectCard('visa');
+        };
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <div class="header">
+            <div class="header-info">
+                <a href="Booking.html"><img src="img/arrow.png" alt="Назад"></a>
+                <div>
+                    <h2>Оплата тура</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карта -->
+        <div class="selected-card-container" id="selectedCardContainer">
+            <div class="selected-card-wrapper">
+                <div class="selected-card" id="selectedCard">
+                    <!-- Содержимое карты -->
+                </div>
+
+                <div class="balance" id="balance">Баланс: 24 560 ₽</div>
+
+                <button class="payment-button" onclick="processPayment()">Оплата 1 300₽</button>
+            </div>
+        </div>
+
+        <!-- Карты -->
+        <div class="cards-grid">
+            <div class="card visa" onclick="selectCard('visa')">
+                <div class="card-header">
+                    <div class="card-type">VISA</div>
+                    <div class="card-chip"></div>
+                </div>
+                <div class="card-number">**** **** **** 1234</div>
+                <div class="card-holder">Айнеуллова Д Р</div>
+                <div class="card-expiry">12/25</div>
+            </div>
+
+            <div class="card mastercard" onclick="selectCard('mastercard')">
+                <div class="card-header">
+                    <div class="card-type">Mastercard</div>
+                    <div class="card-chip"></div>
+                </div>
+                <div class="card-number">**** **** **** 5678</div>
+                <div class="card-holder">Айнеуллова Д Р</div>
+                <div class="card-expiry">10/26</div>
+            </div>
+
+            <div class="card sber" onclick="selectCard('sber')">
+                <div class="card-header">
+                    <div class="card-type">МИР</div>
+                    <div class="card-chip"></div>
+                </div>
+                <div class="card-number">**** **** **** 9012</div>
+                <div class="card-holder">Айнеуллова Д Р</div>
+                <div class="card-expiry">05/27</div>
+            </div>
+
+            <div class="card alfa-bank" onclick="selectCard('alfa-bank')">
+                <div class="card-header">
+                    <div class="card-type">А</div>
+                    <div class="card-chip"></div>
+                </div>
+                <div class="card-number">**** **** **** 7531</div>
+                <div class="card-holder">Айнеуллова Д Р</div>
+                <div class="card-expiry">12/25</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

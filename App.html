@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style.css">
+    <link rel="shortcut icon" href="img/airplane.png" type="image/x-icon">
+    <title>Мир Путешествий - Турагентство</title>
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">Мир Путешествий</div>
+            <button class="nav-toggle">☰</button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#">Главная</a></li>
+                    <li><a href="#">Направления</a></li>
+                    <li><a href="#">Туры</a></li>
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главная -->
+    <section class="hero">
+        <div class="container">
+            <h1>Откройте для себя мир с нами</h1>
+            <p>Лучшие направления по доступным ценам. Путешествуйте с комфортом и наслаждайтесь каждым моментом.</p>
+            <a href="#" class="btn">Найти тур</a>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <div class="container">
+            <div class="search-form">
+                <input type="text" class="search-field" placeholder="Откуда">
+                <input type="text" class="search-field" placeholder="Куда">
+                <input type="date" class="search-field" placeholder="Когда">
+                <input type="date" class="search-field" placeholder="Обратно">
+                <input type="text" class="search-field" placeholder="колличество человек">
+                <button class="search-button">Найти билеты</button>
+            </div>
+            <div class="search-info">
+                <input type="checkbox" id="new-tab">
+                <label for="new-tab">Открыть Остров + в новой вкладке</label>
+            </div>
+        </div>
+    </section>
+
+    <!-- Популярные направления -->
+    <section class="container">
+        <h2 class="section-title">Популярные направления</h2>
+        <div class="destinations">
+
+            <div class="destination-card">
+                <div class="card-img">
+                    <img src="img/Egypt.png" alt="Египет">
+                </div>
+                <div class="card-content">
+                    <h3>Египет</h3>
+                    <p>Насладитесь искусством, кухней и архитектурой Италии.</p>
+                    <div class="price">от 47 606₽ </div>
+                    <a href="#" class="btn">Подробнее</a>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="card-img">
+                    <img src="img/Turkey.png" alt="Турция">
+                </div>
+                <div class="card-content">
+                    <h3>Турция</h3>
+                    <p>Откройте для себя прекрасные пляжи и богатую историю Турции.</p>
+                    <div class="price">от 42 954₽ </div>
+                    <a href="#" class="btn">Подробнее</a>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="card-img">
+                    <img src="img/Italy.png" alt="Италия">
+                </div>
+                <div class="card-content">
+                    <h3>Италия</h3>
+                    <p>Насладитесь искусством, кухней и архитектурой Италии.</p>
+                    <div class="price">от 22 800₽ </div>
+                    <a href="#" class="btn">Подробнее</a>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="card-img">
+                    <img src="img/Thailand.png" alt="Тайланд">
+                </div>
+                <div class="card-content">
+                    <h3>Тайланд</h3>
+                    <p>Экзотика, пляжи и незабываемые впечатления ждут вас.</p>
+                    <div class="price">от 32 700₽ </div>
+                    <a href="#" class="btn">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О нас -->
+    <section class="about">
+        <div class="container about-content">
+            <h2 class="section-title">О нашем агентстве</h2>
+            <p>Мы работаем на рынке туристических услуг более 10 лет, предлагая нашим клиентам лучшие направления по
+                всему миру. Наша команда профессионалов подберет для вас идеальный тур, соответствующий всем вашим
+                пожеланиям и бюджету.</p>
+            <p>Доверьте свой отдых нам, и мы сделаем его незабываемым!</p>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="contact container">
+        <h2 class="section-title">Контакты</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <div>📍</div>
+                <h3>Адрес</h3>
+                <p>г. Москва, ул. Примерная, д. 123</p>
+            </div>
+
+            <div class="contact-item">
+                <div>📞</div>
+                <h3>Телефон</h3>
+                <p>+7 (123) 456-78-90</p>
+            </div>
+
+            <div class="contact-item">
+                <div>✉️</div>
+                <h3>Email</h3>
+                <p>info@mir-puteshestviy.ru</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Рассылка -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Подпишитесь на наши акции</h2>
+            <p>Получайте первыми информацию о горящих турах и специальных предложениях</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Ваш email" required>
+                <button type="submit" class="btn">Подписаться</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer>
+        <div class="container footer-content">
+            <p>© 2023 Мир Путешествий. Все права защищены.</p>
+            <div class="social-links">
+                <a href="#">📱</a>
+                <a href="#">💬</a>
+                <a href="#">📸</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
